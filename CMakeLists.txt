@@ -18,10 +18,14 @@ add_library(SoundTouch STATIC
     source/SoundTouch/cpu_detect_x86.cpp
 )
 
-# Float samples (default). No SIMD — pure C++ path for cross-platform compatibility.
-# Phase 7 R&D track will introduce platform-specific optimizations.
+# Float samples. Disable auto-SSE: STTypes.h defines SOUNDTOUCH_ALLOW_X86_OPTIMIZATIONS
+# on x86_64 unconditionally, which triggers SSE class declarations (TDStretchSSE/FIRFilterSSE).
+# SOUNDTOUCH_DISABLE_X86_OPTIMIZATIONS suppresses this, enforcing pure C++ path.
+# Phase 7 R&D track will re-enable SIMD optimizations.
 target_compile_definitions(SoundTouch
-    PUBLIC SOUNDTOUCH_FLOAT_SAMPLES
+    PUBLIC
+        SOUNDTOUCH_FLOAT_SAMPLES
+        SOUNDTOUCH_DISABLE_X86_OPTIMIZATIONS
 )
 
 target_include_directories(SoundTouch
